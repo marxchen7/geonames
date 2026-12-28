@@ -42,6 +42,22 @@ if err != nil {
 }
 ```
 
+## Listing weather stations
+
+Use [weatherJSON](https://www.geonames.org/export/JSON-webservices.html#weatherJSON)
+to get the latest report from up to ten stations in a bounding box:
+
+```go
+bounds := geonames.BoundingBox{North: 55.25, South: 51, East: -5, West: -10.75}
+stations, err := geonames.GetWeatherStations(bounds, 10)
+if err != nil {
+    log.Fatal(err)
+}
+for _, station := range stations {
+    fmt.Println(station.StationName, station.Datetime, station.Observation)
+}
+```
+
 ## Complete example programs
 
 You can see complete example programs which retrive coordinates and postal codes in the [examples](examples/) folder.
